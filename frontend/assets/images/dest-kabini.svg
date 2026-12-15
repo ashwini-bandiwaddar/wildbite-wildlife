@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#275e48"/><stop offset="55%" stop-color="#7eb38e"/><stop offset="100%" stop-color="#e5b979"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#407664"/><stop offset="100%" stop-color="#143227"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gsky)"/>
+  <path d="M0 245 Q150 185 320 230 T660 210 L800 240 L800 295 L0 295 Z" fill="#1b4332"/>
+  <rect x="0" y="295" width="800" height="205" fill="url(#water)"/>
+  <circle cx="400" cy="260" r="42" fill="#ffe19c" opacity="0.85"/>
+  <ellipse cx="400" cy="340" rx="56" ry="8" fill="#ffe19c" opacity="0.35"/>
+  <path d="M180 360 Q210 345 245 358 L260 368 L175 368 Z" fill="#10281d"/>
+  <circle cx="242" cy="350" r="9" fill="#10281d"/>
+</svg>

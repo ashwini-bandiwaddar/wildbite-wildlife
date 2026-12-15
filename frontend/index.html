@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart WildBite — Wild Tourism Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-link">
+        <div class="brand-mark">WB</div>
+        <div class="brand-text">
+          <strong>Smart WildBite</strong>
+          <span>Wild Tourism &amp; Eco-Cafe</span>
+        </div>
+      </a>
+
+      <button id="nav-toggle-btn" class="nav-toggle" type="button" aria-label="Toggle navigation">&#9776;</button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#animals">Animals</a></li>
+        <li><a href="#safari-booking">Safari Booking</a></li>
+        <li><a href="#cafe">WildBite Cafe</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#emergency">Emergency</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="open-cart-btn" class="btn btn-outline-light btn-sm" type="button">
+          Cart <span id="cart-badge" class="badge-count">0</span>
+        </button>
+        <button id="open-dashboard-btn" class="btn btn-outline-light btn-sm hidden" type="button">Dashboard</button>
+        <button id="open-admin-btn" class="btn btn-accent btn-sm hidden" type="button">Admin</button>
+        <button id="open-auth-btn" class="btn btn-accent btn-sm" type="button">Login / Register</button>
+        <button id="logout-btn" class="btn btn-outline-light btn-sm hidden" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-eyebrow">Eco-Certified Wildlife Expeditions &amp; Forest Dining</span>
+        <h1>Explore Untamed Sanctuaries. Savor Forest Hospitality.</h1>
+        <p>
+          Plan guided jungle safaris, discover India's iconic wildlife species, pre-order warm meals
+          from the integrated WildBite Cafe, and stay protected with 24x7 ranger emergency support.
+        </p>
+        <div class="hero-cta">
+          <a href="#safari-booking" class="btn btn-accent">Book a Safari</a>
+          <a href="#cafe" class="btn btn-outline-light">Explore WildBite Cafe</a>
+          <a href="#emergency" class="btn btn-danger">Emergency SOS</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong id="stat-destinations">4+</strong>
+            <span>Protected Sanctuaries</span>
+          </div>
+          <div class="hero-stat">
+            <strong id="stat-animals">4+</strong>
+            <span>Documented Species</span>
+          </div>
+          <div class="hero-stat">
+            <strong id="stat-cafe-items">7+</strong>
+            <span>Trail Cafe Dishes</span>
+          </div>
+          <div class="hero-stat">
+            <strong>24x7</strong>
+            <span>Ranger Alert Desk</span>
+          </div>
+        </div>
+
+        <div class="system-pill">
+          <span><span id="health-dot" class="dot"></span><span id="health-status">Checking backend &amp; MySQL...</span></span>
+          <button id="check-health-btn" class="btn btn-outline-light btn-sm" type="button">Refresh</button>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- About WildBite -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Responsible Eco-Tourism</span>
+          <h2 class="section-title">About Smart WildBite</h2>
+        </div>
+        <p class="section-sub">
+          Smart WildBite unifies sanctuary permit management, real-time safari slot scheduling, wildlife education,
+          fresh eco-lodge dining, and trail emergency coordination in one platform.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="about-feature">
+          <h3>Controlled Safari Capacity</h3>
+          <p>Every morning, forenoon, and sunset safari slot caps visitor counts to reduce disturbance to forest habitats.</p>
+        </article>
+        <article class="about-feature">
+          <h3>Integrated WildBite Cafe</h3>
+          <p>Order local estate coffee, wholesome millet bowls, and trail snacks seamlessly with transparent GST billing.</p>
+        </article>
+        <article class="about-feature">
+          <h3>Ranger Emergency Command</h3>
+          <p>Direct SOS logging with location markers and severity tags connected to the Sanctuary Admin Dashboard.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Wildlife Destinations -->
+  <section id="destinations" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sanctuaries &amp; Reserves</span>
+          <h2 class="section-title">Popular Wildlife Destinations</h2>
+        </div>
+        <p class="section-sub">Search sanctuaries by name, activity, or state and inspect permit pricing before booking.</p>
+      </div>
+
+      <div class="filter-bar">
+        <input id="dest-search" class="input" type="search" placeholder="Search destinations, locations, or activities..." />
+        <select id="dest-state-filter" class="select">
+          <option value="">All States</option>
+        </select>
+        <button id="dest-reset-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
+      </div>
+
+      <div id="destinations-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Featured Animals -->
+  <section id="animals" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Wildlife Encyclopedia</span>
+          <h2 class="section-title">Featured Animals &amp; Species Guide</h2>
+        </div>
+        <p class="section-sub">Explore native species, habitats, food habits, conservation status, and field facts.</p>
+      </div>
+
+      <div class="filter-bar">
+        <input id="animal-search" class="input" type="search" placeholder="Search animals, species, habitat, or diet..." />
+        <select id="animal-status-filter" class="select">
+          <option value="">All Conservation Statuses</option>
+          <option value="Endangered">Endangered</option>
+          <option value="Vulnerable">Vulnerable</option>
+          <option value="Near Threatened">Near Threatened</option>
+          <option value="Least Concern">Least Concern</option>
+        </select>
+        <button id="animal-reset-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
+      </div>
+
+      <div id="animals-grid" class="grid-4"></div>
+    </div>
+  </section>
+
+  <!-- Safari Experiences & Booking -->
+  <section id="safari-booking" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Safari Experiences</span>
+          <h2 class="section-title">Book Your Guided Wildlife Safari</h2>
+        </div>
+        <p class="section-sub">Select a sanctuary, date, and live time slot. Discounts and 5% eco-tax are computed automatically.</p>
+      </div>
+
+      <div class="grid-2">
+        <form id="safari-booking-form" class="panel">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="booking-destination">Destination</label>
+              <select id="booking-destination" class="select" required></select>
+            </div>
+            <div class="form-group">
+              <label for="booking-date">Safari Date</label>
+              <input id="booking-date" class="input" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Available Time Slots</label>
+            <div id="safari-slots-grid" class="slot-grid"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="booking-visitors">Number of Visitors (1–12)</label>
+              <input id="booking-visitors" class="input" type="number" min="1" max="12" value="2" required />
+            </div>
+            <div class="form-group">
+              <label for="booking-offer-code">Promo Offer Code (Optional)</label>
+              <div style="display:flex; gap:0.5rem;">
+                <input id="booking-offer-code" class="input" type="text" placeholder="e.g. WILD15" />
+                <button id="validate-safari-offer-btn" class="btn btn-outline btn-sm" type="button">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="booking-notes">Special Requests (Optional)</label>
+            <textarea id="booking-notes" class="textarea" rows="2" placeholder="Binoculars, wheelchair access, photography focus..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Safari Booking</button>
+        </form>
+
+        <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+          <div>
+            <h3 style="color:var(--color-primary); margin-bottom:0.75rem;">Live Safari Fare &amp; Experience Summary</h3>
+            <p class="card-meta" style="margin-bottom:1rem;">
+              Includes sanctuary entry permit + guided safari seat. Instant booking code generated on confirmation.
+            </p>
+            <div id="safari-price-summary" class="summary-box">
+              <div class="summary-row"><span>Selected Sanctuary</span><strong id="sum-dest-name">-</strong></div>
+              <div class="summary-row"><span>Rate per Visitor (Safari + Entry)</span><span id="sum-per-visitor">INR 0.00</span></div>
+              <div class="summary-row"><span>Visitors</span><span id="sum-visitors">2</span></div>
+              <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">INR 0.00</span></div>
+              <div class="summary-row"><span>Offer Discount</span><span id="sum-discount">- INR 0.00</span></div>
+              <div class="summary-row"><span>Eco-Tourism GST (5%)</span><span id="sum-tax">INR 0.00</span></div>
+              <div class="summary-row summary-total"><span>Total Payable</span><span id="sum-total">INR 0.00</span></div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <strong style="color:var(--color-primary); display:block; margin-bottom:0.35rem;">Safari Experiences Included</strong>
+            <p class="card-meta">Open-top 4x4 Jeep &amp; Canter trails, naturalist briefing, safety check-in, and WildBite Cafe lounge access.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrated Cafe Section -->
+  <section id="cafe" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">WildBite Forest Cafe</span>
+          <h2 class="section-title">Fresh Brews, Trail Snacks &amp; Eco-Lodge Meals</h2>
+        </div>
+        <button id="cafe-view-cart-btn" class="btn btn-accent" type="button">
+          View Cart &amp; Checkout (<span id="cafe-cart-count">0</span>)
+        </button>
+      </div>
+
+      <div id="cafe-category-tabs" class="tab-pills"></div>
+
+      <div class="filter-bar">
+        <input id="cafe-search" class="input" type="search" placeholder="Search cafe dishes or drinks..." />
+        <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.9rem; font-weight:600; cursor:pointer;">
+          <input id="cafe-veg-only" type="checkbox" /> Pure Veg Only
+        </label>
+      </div>
+
+      <div id="cafe-menu-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Special Offers Section -->
+  <section id="offers" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Seasonal Discounts</span>
+          <h2 class="section-title">Special Offers &amp; Promo Codes</h2>
+        </div>
+        <p class="section-sub">Apply active codes during Safari Booking or WildBite Cafe checkout.</p>
+      </div>
+
+      <div id="offers-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Emergency Alert System -->
+  <section id="emergency" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Visitor Safety First</span>
+          <h2 class="section-title">Emergency Alert &amp; Ranger Support</h2>
+        </div>
+        <p class="section-sub">Log urgent trail incidents directly to the Sanctuary Admin Command Dashboard and review 24x7 helplines.</p>
+      </div>
+
+      <div class="grid-2">
+        <form id="emergency-form" class="panel emergency-banner">
+          <h3 style="color:var(--color-danger); margin-bottom:0.9rem;">Send Emergency Assistance Request</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="emg-name">Your Name</label>
+              <input id="emg-name" class="input" type="text" required placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label for="emg-phone">Contact Phone</label>
+              <input id="emg-phone" class="input" type="tel" required placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="emg-type">Emergency Type</label>
+              <select id="emg-type" class="select" required>
+                <option value="MEDICAL">Medical Assistance</option>
+                <option value="WILDLIFE_ENCOUNTER">Close Wildlife Encounter</option>
+                <option value="LOST_TRAIL">Lost on Trail</option>
+                <option value="VEHICLE_BREAKDOWN">Safari Vehicle Breakdown</option>
+                <option value="OTHER">Other Urgent Incident</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="emg-severity">Severity</label>
+              <select id="emg-severity" class="select" required>
+                <option value="CRITICAL">Critical (Immediate Dispatch)</option>
+                <option value="HIGH">High</option>
+                <option value="MEDIUM">Medium</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="emg-location">Zone / Trail Marker / Location Details</label>
+            <input id="emg-location" class="input" type="text" required placeholder="e.g. Corbett Dhikala Zone Gate 2" />
+          </div>
+
+          <div class="form-group">
+            <label for="emg-desc">Incident Description</label>
+            <textarea id="emg-desc" class="textarea" rows="3" required placeholder="Describe the situation and number of people affected..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-danger" style="width:100%;">Submit Emergency Alert</button>
+          <p id="emg-channel-notice" class="card-meta" style="margin-top:0.7rem;"></p>
+        </form>
+
+        <div class="panel">
+          <h3 style="color:var(--color-primary); margin-bottom:0.85rem;">24x7 Emergency Helplines</h3>
+          <ul id="emergency-contacts-list" class="contact-list" style="margin-bottom:1.3rem;"></ul>
+
+          <h3 style="color:var(--color-primary); margin-bottom:0.65rem;">Mandatory Forest Safety Rules</h3>
+          <ul id="safety-rules-list" style="padding-left:1.25rem; color:var(--color-text); display:grid; gap:0.45rem;"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section & Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Smart WildBite Headquarters</h4>
+          <p>Eco-Tourism &amp; Forest Hospitality Complex, Sanctuary Link Road, New Delhi &amp; Regional Park Gates.</p>
+          <p style="margin-top:0.6rem;">Email: support@wildbite.com | Helpline: 1800-11-9453</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#destinations">Wildlife Destinations</a>
+          <a href="#animals">Animal Encyclopedia</a>
+          <a href="#safari-booking">Safari Booking</a>
+          <a href="#cafe">WildBite Cafe</a>
+        </div>
+        <div>
+          <h4>Visitor Portal</h4>
+          <a href="#offers">Seasonal Offers</a>
+          <a href="#emergency">Emergency SOS</a>
+          <a href="#home" id="footer-dashboard-link">User Dashboard</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Smart WildBite &bull; Wild Tourism Management System (HTML5, CSS3, JavaScript, Java 17 Spring Boot &amp; MySQL)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop hidden">
+    <aside class="drawer" role="dialog" aria-label="WildBite Cafe Cart">
+      <div class="drawer-header">
+        <strong>WildBite Cafe Cart</strong>
+        <button id="close-cart-btn" class="close-btn" type="button">&times;</button>
+      </div>
+      <div id="cart-items-container" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+          <input id="cart-offer-input" class="input" type="text" placeholder="Cafe promo code (e.g. CAFE10)" />
+          <button id="apply-cart-offer-btn" class="btn btn-outline btn-sm" type="button">Apply</button>
+        </div>
+        <div class="form-group" style="margin-bottom:0.75rem;">
+          <input id="cart-delivery-notes" class="input" type="text" placeholder="Pickup time or table/safari gate note..." />
+        </div>
+        <div id="cart-totals-box" class="summary-box" style="margin-bottom:0.85rem;"></div>
+        <button id="place-food-order-btn" class="btn btn-primary" style="width:100%;" type="button">
+          Place Cafe Order &amp; Generate Bill
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <strong id="auth-modal-title">Sign In to Smart WildBite</strong>
+        <button class="close-btn" data-close-modal="auth-modal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-pills" style="margin-bottom:1rem;">
+          <button id="tab-login-btn" class="tab-pill active" type="button">Login</button>
+          <button id="tab-register-btn" class="tab-pill" type="button">Register</button>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" class="input" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" class="input" type="password" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+          <p class="card-meta" style="margin-top:0.8rem;">
+            Admins log in with their configured administrator email (e.g., <code>admin@wildbite.com</code>).
+          </p>
+        </form>
+
+        <form id="register-form" class="hidden">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" class="input" type="text" required minlength="2" placeholder="Aarav Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" class="input" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Phone</label>
+            <input id="reg-phone" class="input" type="tel" required placeholder="+91 9876543210" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input id="reg-password" class="input" type="password" required minlength="6" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal (Destination / Animal) -->
+  <div id="detail-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <strong id="detail-modal-title">Details</strong>
+        <button class="close-btn" data-close-modal="detail-modal" type="button">&times;</button>
+      </div>
+      <div id="detail-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Printable Confirmation / Invoice Modal -->
+  <div id="invoice-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header no-print">
+        <strong id="invoice-modal-title">Receipt &amp; Invoice</strong>
+        <button class="close-btn" data-close-modal="invoice-modal" type="button">&times;</button>
+      </div>
+      <div id="invoice-modal-body" class="modal-body"></div>
+      <div class="drawer-footer no-print" style="display:flex; justify-content:flex-end; gap:0.75rem;">
+        <button class="btn btn-outline btn-sm" data-close-modal="invoice-modal" type="button">Close</button>
+        <button id="print-invoice-btn" class="btn btn-primary btn-sm" type="button">Print Invoice / Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Dashboard Modal -->
+  <div id="user-dashboard-modal" class="modal-backdrop hidden">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <strong>My WildBite Explorer Dashboard</strong>
+        <button class="close-btn" data-close-modal="user-dashboard-modal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="user-dash-tabs" class="tab-pills">
+          <button class="tab-pill active" data-user-tab="bookings" type="button">Safari Bookings</button>
+          <button class="tab-pill" data-user-tab="orders" type="button">Cafe Orders &amp; Invoices</button>
+          <button class="tab-pill" data-user-tab="notifications" type="button">Notifications</button>
+          <button class="tab-pill" data-user-tab="alerts" type="button">My Emergency Alerts</button>
+          <button class="tab-pill" data-user-tab="profile" type="button">Profile &amp; Settings</button>
+        </div>
+        <div id="user-dash-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-dashboard-modal" class="modal-backdrop hidden">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <strong>WildBite Sanctuary Admin Command Center</strong>
+        <button class="close-btn" data-close-modal="admin-dashboard-modal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="admin-dash-tabs" class="tab-pills">
+          <button class="tab-pill active" data-admin-tab="overview" type="button">Overview &amp; Reports</button>
+          <button class="tab-pill" data-admin-tab="bookings" type="button">Safari Bookings</button>
+          <button class="tab-pill" data-admin-tab="orders" type="button">Food Orders</button>
+          <button class="tab-pill" data-admin-tab="destinations" type="button">Destinations</button>
+          <button class="tab-pill" data-admin-tab="animals" type="button">Animals</button>
+          <button class="tab-pill" data-admin-tab="cafe" type="button">Cafe Menu</button>
+          <button class="tab-pill" data-admin-tab="offers" type="button">Offers</button>
+          <button class="tab-pill" data-admin-tab="alerts" type="button">Emergency Alerts</button>
+          <button class="tab-pill" data-admin-tab="users" type="button">Users</button>
+        </div>
+        <div id="admin-dash-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
